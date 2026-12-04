@@ -1,6 +1,6 @@
 {
-  "buildCommand": "python -m pip install --upgrade pip && python -m pip install -r requirements.txt && cd techgear_web && python manage.py migrate --noinput && python manage.py collectstatic --noinput",
-  "installCommand": "python -m pip install -r requirements.txt",
+  "buildCommand": "uv pip install -r requirements.txt && cd techgear_web && python manage.py migrate --noinput && python manage.py collectstatic --noinput",
+  "installCommand": "uv pip install -r requirements.txt",
   "framework": null,
   "outputDirectory": "techgear_web",
   "routes": [
