@@ -3,13 +3,10 @@ import os
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# 🔑 SECRET_KEY desde variable de entorno (seguro en producción)
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-cambiar-en-produccion')
 
-# ⚡ DEBUG: False en producción, True solo en local
 DEBUG = os.environ.get('DJANGO_DEBUG', 'False') == 'True'
 
-# 🌐 Dominios permitidos — agrega el tuyo
 ALLOWED_HOSTS = [
     '.vercel.app',
     'localhost',
@@ -29,12 +26,13 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.gzip.GZipMiddleware',
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',  # ✅ Necesario para archivos estáticos
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
 ROOT_URLCONF = 'techgear_web.urls'
@@ -76,17 +74,19 @@ TIME_ZONE = 'America/Bogota'
 USE_I18N = True
 USE_TZ = True
 
-STATIC_URL = 'static/'
-STATICFILES_DIRS = [BASE_DIR / 'static']
-STATIC_ROOT = BASE_DIR / 'staticfiles'  # ✅ Donde Vercel recopila los estáticos
-
-# ✅ Configuración de Whitenoise para servir estáticos
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [BASE_DIR / 'store' / 'static']
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+MESSAGE_STORAGE = 'django.contrib.messages.storage.session.SessionStorage'
 
 CACHES = {
     'default': {
         'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
     }
 }
+
+API_URL = os.environ.get('API_URL', 'https://t2-pyfastapi-kmt2.onrender.com')

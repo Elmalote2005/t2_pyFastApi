@@ -6,12 +6,9 @@ class Usuario(models.Model):
     nombre = models.CharField(max_length=100)
     correo = models.EmailField(unique=True)
     password = models.CharField(max_length=255)
-    rol = models.CharField(
-        max_length=20,
-        default="usuario",
-        choices=[("usuario", "Usuario"), ("admin", "Administrador")]
-    )
+    es_admin = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
+    fecha_registro = models.DateTimeField(auto_now_add=True)
 
     def set_password(self, raw_password):
         self.password = make_password(raw_password)
@@ -27,7 +24,7 @@ class Producto(models.Model):
     nombre = models.CharField(max_length=100)
     descripcion = models.TextField(blank=True, null=True)
     precio = models.FloatField()
-    cantidad = models.IntegerField(default=0)  # ✅ Antes era 'stock' — coincide con formularios
+    cantidad = models.IntegerField(default=0)
     categoria = models.CharField(max_length=50)
     imagen_url = models.URLField(blank=True, null=True)
 
@@ -44,8 +41,9 @@ class Pedido(models.Model):
     ]
     usuario = models.ForeignKey(Usuario, on_delete=models.CASCADE, related_name="pedidos", null=True, blank=True)
     nombre_cliente = models.CharField(max_length=100)
-    correo_usuario = models.EmailField()  # ✅ Antes era 'email_cliente' — coincide con plantillas
-    direccion = models.CharField(max_length=255, blank=True, null=True)  # ✅ Opcional por ahora
+    correo_usuario = models.EmailField()
+    direccion = models.CharField(max_length=255, blank=True, null=True)
+    total = models.FloatField(default=0)
     estado = models.CharField(max_length=20, choices=ESTADO_OPCIONES, default="pendiente")
     fecha = models.DateTimeField(auto_now_add=True)
 
@@ -53,11 +51,10 @@ class Pedido(models.Model):
         return f"Pedido {self.id} - {self.nombre_cliente}"
 
 
-# ✅ Modelo necesario para registrar qué productos tiene cada pedido
 class ItemPedido(models.Model):
     pedido = models.ForeignKey(Pedido, on_delete=models.CASCADE, related_name="items")
     producto = models.ForeignKey(Producto, on_delete=models.CASCADE)
-    nombre_producto = models.CharField(max_length=100)  # Guardamos el nombre en caso de que el producto se elimine
+    nombre_producto = models.CharField(max_length=100)
     precio = models.FloatField()
     cantidad = models.IntegerField(default=1)
 

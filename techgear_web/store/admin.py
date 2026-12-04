@@ -3,9 +3,9 @@ from .models import Usuario, Producto, Pedido
 
 @admin.register(Usuario)
 class UsuarioAdmin(admin.ModelAdmin):
-    list_display = ('nombre', 'correo', 'is_staff', 'date_joined')
+    list_display = ('nombre', 'correo', 'es_admin', 'fecha_registro')
     search_fields = ('nombre', 'correo')
-    list_filter = ('is_staff', 'is_active')
+    list_filter = ('es_admin',)
 
 @admin.register(Producto)
 class ProductoAdmin(admin.ModelAdmin):
@@ -15,7 +15,7 @@ class ProductoAdmin(admin.ModelAdmin):
 
 @admin.register(Pedido)
 class PedidoAdmin(admin.ModelAdmin):
-    list_display = ('id', 'correo_usuario', 'total', 'fecha')
+    list_display = ('id', 'correo_usuario', 'total', 'fecha', 'estado')
     search_fields = ('correo_usuario',)
-    list_filter = ('fecha',)
+    list_filter = ('fecha', 'estado')
     readonly_fields = ('fecha',)

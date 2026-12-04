@@ -13,8 +13,8 @@ ALLOWED_HOSTS = [
     "127.0.0.1"
 ]
 
-# URL de la API — tu instructor indicó dejarla apuntando a la local
-API_URL = os.getenv("API_URL", "http://127.0.0.1:8001")
+# URL de la API — cambia a tu URL de Render cuando hagas el despliegue
+API_URL = os.getenv("API_URL", "https://t2-pyfastapi-kmt2.onrender.com")
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -76,8 +76,11 @@ TIME_ZONE = "America/Bogota"
 USE_I18N = True
 USE_TZ = True
 
-STATIC_URL = "static/"
+STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Configuracion de mensajes
+MESSAGE_STORAGE = "django.contrib.messages.storage.session.SessionStorage"

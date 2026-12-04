@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TechGear - Tienda de Tecnología</title>
+    <title>TechGear - Tienda de Tecnologia</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
         nav { background: #1a1a2e; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
@@ -31,17 +31,17 @@
         <a href="{% url 'inicio' %}" class="logo">TechGear</a>
         <ul class="nav-links">
             <li><a href="{% url 'inicio' %}">Inicio</a></li>
-            <li><a href="{% url 'catalogo' %}">Catálogo</a></li>
+            <li><a href="{% url 'catalogo' %}">Catalogo</a></li>
             
             {% if request.session.es_admin %}
                 <li><a href="{% url 'panel_admin' %}" style="color: #00f5d4; font-weight: bold;">Panel Admin</a></li>
             {% endif %}
             
             {% if request.session.nombre %}
-                <li class="usuario-nombre">👤 {{ request.session.nombre }}</li>
-                <li><a href="{% url 'cerrar_sesion' %}">Cerrar Sesión</a></li>
+                <li class="usuario-nombre">{{ request.session.nombre }}</li>
+                <li><a href="{% url 'cerrar_sesion' %}">Cerrar Sesion</a></li>
             {% else %}
-                <li><a href="{% url 'login' %}">Iniciar Sesión</a></li>
+                <li><a href="{% url 'login' %}">Iniciar Sesion</a></li>
                 <li><a href="{% url 'registro' %}">Registrarse</a></li>
             {% endif %}
         </ul>
@@ -58,7 +58,7 @@
     </div>
 
     <footer>
-        <p>&copy; 2026 TechGear - Tienda de Tecnología. Todos los derechos reservados.</p>
+        <p>&copy; 2026 TechGear - Tienda de Tecnologia. Todos los derechos reservados.</p>
     </footer>
 </body>
 </html>

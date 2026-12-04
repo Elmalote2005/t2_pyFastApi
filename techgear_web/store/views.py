@@ -14,9 +14,6 @@ def catalogo(request):
         resp = requests.get(f"{API_URL}/productos", timeout=30)
         if resp.status_code == 200:
             productos = resp.json()
-            for p in productos:
-                if "_id" in p:
-                    p["id"] = str(p["_id"])
         else:
             productos = []
     except Exception as e:
@@ -54,9 +51,9 @@ def login(request):
                     "error": "Credenciales incorrectas. Verifica tus datos."
                 })
         except Exception as e:
-            print("❌ Error de conexion login:", e)
+            print("Error de conexion login:", e)
             return render(request, "login.html", {
-                "error": "No se pudo conectar con el servidor. Verifica tu conexión e intenta nuevamente."
+                "error": "No se pudo conectar con el servidor. Verifica tu conexion e intenta nuevamente."
             })
     
     return render(request, "login.html")
@@ -78,20 +75,20 @@ def registro(request):
             resp = requests.post(f"{API_URL}/registro", json=datos, timeout=30)
             
             if resp.status_code in (200, 201):
-                messages.success(request, "✅ Cuenta creada exitosamente. Inicia sesión.")
+                messages.success(request, "Cuenta creada exitosamente. Inicia sesion.")
                 return redirect("login")
             elif resp.status_code == 400:
                 return render(request, "registro.html", {
-                    "error": "Este correo ya está registrado."
+                    "error": "Este correo ya esta registrado."
                 })
             else:
                 return render(request, "registro.html", {
-                    "error": "No se pudo completar el registro. Intenta más tarde."
+                    "error": "No se pudo completar el registro. Intenta mas tarde."
                 })
         except Exception as e:
-            print("❌ Error de conexion registro:", e)
+            print("Error de conexion registro:", e)
             return render(request, "registro.html", {
-                "error": "No se pudo conectar con el servidor. Verifica tu conexión e intenta nuevamente."
+                "error": "No se pudo conectar con el servidor. Verifica tu conexion e intenta nuevamente."
             })
     
     return render(request, "registro.html")
@@ -102,7 +99,12 @@ def panel_admin(request):
         return redirect("inicio")
     
     try:
-        resp = requests.get(f"{API_URL}/productos", timeout=30)
+        headers = {}
+        token = request.session.get("token")
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
+        
+        resp = requests.get(f"{API_URL}/productos", headers=headers, timeout=30)
         if resp.status_code == 200:
             productos = resp.json()
         else:
@@ -121,7 +123,6 @@ def crear_producto(request):
         return redirect("inicio")
     
     if request.method == "POST":
-        correo_admin = request.session.get("correo", "")
         datos = {
             "nombre": request.POST.get("nombre", ""),
             "descripcion": request.POST.get("descripcion", ""),
@@ -131,20 +132,64 @@ def crear_producto(request):
             "imagen_url": request.POST.get("imagen_url", "")
         }
         
+        token = request.session.get("token", "")
+        headers = {"Authorization": f"Bearer {token}"}
+        
         try:
             resp = requests.post(
                 f"{API_URL}/productos",
                 json=datos,
-                params={"correo_admin": correo_admin},
+                headers=headers,
                 timeout=30
             )
             if resp.status_code == 200:
-                messages.success(request, "✅ Producto creado exitosamente")
+                messages.success(request, "Producto creado exitosamente")
             else:
-                messages.error(request, "❌ No se pudo crear el producto")
+                messages.error(request, "No se pudo crear el producto")
         except Exception as e:
             print("Error crear producto:", e)
-            messages.error(request, "❌ Error de conexión al crear producto")
+            messages.error(request, "Error de conexion al crear producto")
+    
+    return redirect("panel_admin")
+
+
+def editar_producto(request, producto_id):
+    if not request.session.get("es_admin", False):
+        return redirect("inicio")
+    
+    if request.method == "POST":
+        datos = {}
+        nombre = request.POST.get("nombre", "")
+        descripcion = request.POST.get("descripcion", "")
+        precio = request.POST.get("precio")
+        cantidad = request.POST.get("cantidad")
+        categoria = request.POST.get("categoria", "")
+        imagen_url = request.POST.get("imagen_url", "")
+        
+        if nombre: datos["nombre"] = nombre
+        if descripcion: datos["descripcion"] = descripcion
+        if precio: datos["precio"] = float(precio)
+        if cantidad: datos["cantidad"] = int(cantidad)
+        if categoria: datos["categoria"] = categoria
+        if imagen_url: datos["imagen_url"] = imagen_url
+        
+        token = request.session.get("token", "")
+        headers = {"Authorization": f"Bearer {token}"}
+        
+        try:
+            resp = requests.put(
+                f"{API_URL}/productos/{producto_id}",
+                json=datos,
+                headers=headers,
+                timeout=30
+            )
+            if resp.status_code == 200:
+                messages.success(request, "Producto actualizado correctamente")
+            else:
+                messages.error(request, "No se pudo actualizar el producto")
+        except Exception as e:
+            print("Error editar producto:", e)
+            messages.error(request, "Error de conexion al actualizar")
     
     return redirect("panel_admin")
 
@@ -153,21 +198,22 @@ def eliminar_producto(request, producto_id):
     if not request.session.get("es_admin", False):
         return redirect("inicio")
     
-    correo_admin = request.session.get("correo", "")
+    token = request.session.get("token", "")
+    headers = {"Authorization": f"Bearer {token}"}
     
     try:
         resp = requests.delete(
             f"{API_URL}/productos/{producto_id}",
-            params={"correo_admin": correo_admin},
+            headers=headers,
             timeout=30
         )
         if resp.status_code == 200:
-            messages.success(request, "✅ Producto eliminado")
+            messages.success(request, "Producto eliminado correctamente")
         else:
-            messages.error(request, "❌ No se pudo eliminar")
+            messages.error(request, "No se pudo eliminar")
     except Exception as e:
         print("Error eliminar producto:", e)
-        messages.error(request, "❌ Error de conexión")
+        messages.error(request, "Error de conexion")
     
     return redirect("panel_admin")
 
@@ -187,7 +233,7 @@ def ver_pedidos(request):
         print("Error ver pedidos:", e)
         pedidos = []
     
-    return render(request, "pedidos_admin.html", {"pedidos": pedidos})
+    return render(request, "pedidos_usuario.html", {"pedidos": pedidos})
 
 
 def ver_carrito(request):
@@ -218,13 +264,13 @@ def agregar_carrito(request):
         cantidad = int(request.POST.get("cantidad", 1))
         
         if not producto_id:
-            messages.error(request, "❌ Falta información del producto")
+            messages.error(request, "Falta informacion del producto")
             return redirect("catalogo")
         
         try:
             resp = requests.post(
                 f"{API_URL}/carrito/agregar",
-                json={
+                params={
                     "correo_usuario": correo,
                     "producto_id": producto_id,
                     "cantidad": cantidad
@@ -232,12 +278,12 @@ def agregar_carrito(request):
                 timeout=30
             )
             if resp.status_code == 200:
-                messages.success(request, "✅ Agregado al carrito")
+                messages.success(request, "Producto agregado al carrito")
             else:
-                messages.error(request, "❌ No se pudo agregar al carrito")
+                messages.error(request, "No se pudo agregar al carrito")
         except Exception as e:
-            print("❌ Error agregar carrito:", e)
-            messages.error(request, "❌ Error de conexión")
+            print("Error agregar carrito:", e)
+            messages.error(request, "Error de conexion")
     
     return redirect("catalogo")
 
@@ -250,17 +296,17 @@ def eliminar_del_carrito(request, producto_id):
     try:
         resp = requests.post(
             f"{API_URL}/carrito/agregar",
-            json={
+            params={
                 "correo_usuario": correo,
                 "producto_id": producto_id,
-                "cantidad": -9999
+                "cantidad": -1
             },
             timeout=30
         )
-        messages.success(request, "✅ Eliminado del carrito")
+        messages.success(request, "Producto eliminado del carrito")
     except Exception as e:
-        print("❌ Error eliminar del carrito:", e)
-        messages.error(request, "❌ No se pudo eliminar")
+        print("Error eliminar del carrito:", e)
+        messages.error(request, "No se pudo eliminar")
     
     return redirect("ver_carrito")
 
@@ -272,22 +318,22 @@ def crear_pedido(request):
     
     try:
         resp = requests.post(
-            f"{API_URL}/pedidos/crear",
-            json={"correo_usuario": correo},
+            f"{API_URL}/pedidos/confirmar",
+            params={"correo_usuario": correo},
             timeout=30
         )
         if resp.status_code == 200:
-            messages.success(request, "✅ Pedido creado exitosamente")
+            messages.success(request, "Pedido creado exitosamente")
         else:
-            messages.error(request, "❌ No se pudo crear el pedido")
+            messages.error(request, "No se pudo crear el pedido")
     except Exception as e:
-        print("❌ Error crear pedido:", e)
-        messages.error(request, "❌ Error de conexión")
+        print("Error crear pedido:", e)
+        messages.error(request, "Error de conexion")
     
-    return redirect("ver_pedidos")
+    return redirect("ver_carrito")
 
 
 def cerrar_sesion(request):
     request.session.flush()
-    messages.success(request, "✅ Sesión cerrada correctamente")
+    messages.success(request, "Sesion cerrada correctamente")
     return redirect("inicio")
