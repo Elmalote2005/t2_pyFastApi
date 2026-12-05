@@ -4,6 +4,7 @@
   "installCommand": "pip install -r requirements.txt --break-system-packages",
   "framework": null,
   "outputDirectory": ".",
+  "devCommand": "gunicorn techgear_web_django.wsgi.application",
   "routes": [
     { "src": "/static/(.*)", "dest": "/static/$1" },
     { "src": "/(.*)", "dest": "techgear_web_django.wsgi.application" }
