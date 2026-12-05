@@ -3,19 +3,19 @@
 {% block contenido %}
 <div class="hero">
     <h1>Bienvenido a TechGear</h1>
-    <p>Tu tienda de tecnología de confianza. Encuentra productos de calidad a los mejores precios.</p>
+    <p>Tu tienda de tecnologia de confianza. Encuentra productos de calidad a los mejores precios.</p>
     <div class="hero-botones">
-        <a href="{% url 'catalogo' %}" class="btn btn-primario">Ver Catálogo</a>
+        <a href="{% url 'catalogo' %}" class="btn btn-primario">Ver Catalogo</a>
         {% if not request.session.nombre %}
-        <a href="{% url 'login' %}" class="btn btn-secundario">Iniciar Sesión</a>
+        <a href="{% url 'login' %}" class="btn btn-secundario">Iniciar Sesion</a>
         <a href="{% url 'registro' %}" class="btn btn-secundario">Crear Cuenta</a>
         {% endif %}
     </div>
 </div>
 
 <div style="text-align:center;max-width:800px;margin:0 auto;">
-    <h2 style="color:var(--primario);margin-bottom:1rem;">⚡ Lo más destacado</h2>
-    <p style="color:var(--texto-claro);font-size:1.1rem;">Explora nuestra selección de productos tecnológicos. Audífonos, relojes, computadoras y mucho más.</p>
-    <a href="{% url 'catalogo' %}" style="display:inline-block;margin-top:2rem;padding:0.9rem 2.5rem;background:var(--secundario);color:white;border-radius:8px;text-decoration:none;font-weight:600;transition:all 0.3s ease;">Ir al Catálogo →</a>
+    <h2 style="color:var(--primario);margin-bottom:1rem;">Lo mas destacado</h2>
+    <p style="color:var(--texto-claro);font-size:1.1rem;">Explora nuestra seleccion de productos tecnologicos. Audifonos, relojes, computadoras y mucho mas.</p>
+    <a href="{% url 'catalogo' %}" style="display:inline-block;margin-top:2rem;padding:0.9rem 2.5rem;background:var(--secundario);color:white;border-radius:8px;text-decoration:none;font-weight:600;transition:all 0.3s ease;">Ir al Catalogo</a>
 </div>
 {% endblock %}

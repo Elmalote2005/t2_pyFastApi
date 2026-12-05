@@ -1,4 +1,4 @@
-from techgear_api.main import app
+from main import app
 import uvicorn
 import os
 

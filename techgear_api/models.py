@@ -2,7 +2,7 @@
 from typing import Optional, List
 from datetime import datetime
 
-# ========== Productos ==========
+
 class Producto(BaseModel):
     nombre: str = Field(..., min_length=2, description="Nombre del producto")
     descripcion: Optional[str] = Field(None, description="Descripción detallada")

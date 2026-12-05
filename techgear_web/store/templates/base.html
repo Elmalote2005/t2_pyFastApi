@@ -3,7 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TechGear - Tienda de Tecnología</title>
+    <meta name="description" content="TechGear - Tienda de tecnologia con los mejores productos al mejor precio">
+    <meta name="theme-color" content="#2c3e50">
+    <title>TechGear - Tienda de Tecnologia</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/617/617316.png">
+    
+    <!-- Font Awesome - Carga asincrónica para no bloquear la página -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    </noscript>
+    
     <style>
         * {
             margin: 0;
@@ -35,7 +47,6 @@
             flex-direction: column;
         }
 
-        /* Navegación */
         nav {
             background: var(--primario);
             padding: 1rem 2.5rem;
@@ -54,6 +65,9 @@
             font-weight: 700;
             text-decoration: none;
             letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
         .nav-links {
@@ -69,18 +83,26 @@
             font-weight: 500;
             transition: color 0.3s ease;
             font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
         }
 
-        .nav-links a:hover {
+        .nav-links a:hover,
+        .nav-links a:focus {
             color: var(--secundario);
+            outline: 2px solid var(--secundario);
+            outline-offset: 2px;
         }
 
         .nav-links .usuario-nombre {
             color: #bdc3c7;
             font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
         }
 
-        /* Contenedor principal */
         .container {
             max-width: 1200px;
             margin: 0 auto;
@@ -89,7 +111,6 @@
             width: 100%;
         }
 
-        /* Página de inicio */
         .hero {
             text-align: center;
             padding: 4rem 2rem;
@@ -137,7 +158,8 @@
             color: white;
         }
 
-        .btn-primario:hover {
+        .btn-primario:hover,
+        .btn-primario:focus {
             background: #219653;
             transform: translateY(-2px);
             box-shadow: var(--sombra-hover);
@@ -149,12 +171,12 @@
             border: 2px solid white;
         }
 
-        .btn-secundario:hover {
+        .btn-secundario:hover,
+        .btn-secundario:focus {
             background: white;
             color: var(--primario);
         }
 
-        /* Mensajes */
         .mensaje-error {
             background: #ffebee;
             color: #c62828;
@@ -175,7 +197,6 @@
             border-left: 4px solid #66bb6a;
         }
 
-        /* Tarjetas de productos */
         .grid-productos {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -190,7 +211,8 @@
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
-        .tarjeta-producto:hover {
+        .tarjeta-producto:hover,
+        .tarjeta-producto:focus-within {
             transform: translateY(-5px);
             box-shadow: var(--sombra-hover);
         }
@@ -248,12 +270,16 @@
             cursor: pointer;
             transition: background 0.3s ease;
             text-decoration: none;
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
             text-align: center;
             margin-top: 1rem;
         }
 
-        .btn-carrito:hover {
+        .btn-carrito:hover,
+        .btn-carrito:focus {
             background: #219653;
         }
 
@@ -271,11 +297,11 @@
             transition: background 0.3s ease;
         }
 
-        .btn-eliminar:hover {
+        .btn-eliminar:hover,
+        .btn-eliminar:focus {
             background: #c0392b;
         }
 
-        /* Formularios */
         .form-contenedor {
             max-width: 500px;
             margin: 0 auto;
@@ -332,11 +358,11 @@
             margin-top: 0.5rem;
         }
 
-        .btn-enviar:hover {
+        .btn-enviar:hover,
+        .btn-enviar:focus {
             background: #219653;
         }
 
-        /* Navegación del panel */
         .navegacion-panel {
             display: flex;
             gap: 1rem;
@@ -363,11 +389,11 @@
             color: white;
         }
 
-        .navegacion-panel a:hover {
+        .navegacion-panel a:hover,
+        .navegacion-panel a:focus {
             transform: translateY(-2px);
         }
 
-        /* Carrito */
         .item-carrito {
             display: flex;
             align-items: center;
@@ -411,7 +437,6 @@
             color: var(--exito);
         }
 
-        /* Tabla de pedidos */
         .tabla-pedidos {
             width: 100%;
             border-collapse: collapse;
@@ -438,7 +463,6 @@
             background: #f8f9fa;
         }
 
-        /* Responsividad */
         @media (max-width: 768px) {
             nav {
                 flex-direction: column;
@@ -464,39 +488,45 @@
     </style>
 </head>
 <body>
-    <nav>
-        <a href="{% url 'inicio' %}" class="logo">TechGear</a>
+    <nav aria-label="Navegacion principal">
+        <a href="{% url 'inicio' %}" class="logo" aria-label="Ir al inicio">
+            <i class="fa-solid fa-gear"></i> TechGear
+        </a>
         <div class="nav-links">
-            <a href="{% url 'inicio' %}">Inicio</a>
-            <a href="{% url 'catalogo' %}">Catálogo</a>
+            <a href="{% url 'inicio' %}"><i class="fa-solid fa-house"></i> Inicio</a>
+            <a href="{% url 'catalogo' %}"><i class="fa-solid fa-laptop"></i> Catalogo</a>
             
             {% if request.session.nombre %}
                 {% if request.session.es_admin %}
-                    <a href="{% url 'panel_admin' %}">⚙️ Panel Admin</a>
+                    <a href="{% url 'panel_admin' %}"><i class="fa-solid fa-sliders"></i> Panel</a>
                 {% else %}
-                    <a href="{% url 'ver_carrito' %}">🛒 Mi Carrito</a>
-                    <a href="{% url 'ver_pedidos' %}">📋 Mis Pedidos</a>
+                    <a href="{% url 'ver_carrito' %}"><i class="fa-solid fa-cart-shopping"></i> Mi Carrito</a>
+                    <a href="{% url 'crear_pedido' %}"><i class="fa-solid fa-box"></i> Mis Pedidos</a>
                 {% endif %}
                 
-                <span class="usuario-nombre">👤 {{ request.session.nombre }}</span>
-                <a href="{% url 'cerrar_sesion' %}">Cerrar Sesión</a>
+                <span class="usuario-nombre"><i class="fa-solid fa-user"></i> {{ request.session.nombre }}</span>
+                <a href="{% url 'cerrar_sesion' %}"><i class="fa-solid fa-right-from-bracket"></i> Salir</a>
             {% else %}
-                <a href="{% url 'login' %}">Ingresar</a>
-                <a href="{% url 'registro' %}">Registrarse</a>
+                <a href="{% url 'login' %}"><i class="fa-solid fa-right-to-bracket"></i> Ingresar</a>
+                <a href="{% url 'registro' %}"><i class="fa-solid fa-user-plus"></i> Registrarse</a>
             {% endif %}
         </div>
     </nav>
 
-    <main class="container">
+    <main class="container" role="main">
         {% if error %}
-        <div class="mensaje-error">{{ error }}</div>
+        <div class="mensaje-error" role="alert" aria-live="polite">{{ error }}</div>
         {% endif %}
         
         {% if mensaje %}
-        <div class="mensaje-exito">{{ mensaje }}</div>
+        <div class="mensaje-exito" role="status" aria-live="polite">{{ mensaje }}</div>
         {% endif %}
         
         {% block contenido %}{% endblock %}
     </main>
+
+    <footer style="text-align: center; padding: 2rem; color: var(--texto-claro); font-size: 0.9rem; margin-top: auto;">
+        <p>&copy; 2026 TechGear - Tienda de Tecnologia. Todos los derechos reservados.</p>
+    </footer>
 </body>
 </html>

@@ -60,6 +60,6 @@ class ItemPedido(models.Model):
 
     def __str__(self):
         return f"{self.cantidad}x {self.nombre_producto}"
-    
+
     def subtotal(self):
         return self.precio * self.cantidad

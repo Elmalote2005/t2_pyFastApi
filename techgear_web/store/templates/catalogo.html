@@ -1,9 +1,9 @@
 ﻿{% extends "base.html" %}
 
-{% block titulo %}Catálogo - TechGear{% endblock %}
+{% block titulo %}Catalogo - TechGear{% endblock %}
 
 {% block contenido %}
-<h2 class="form-titulo">📦 Catálogo de Productos</h2>
+<h2 class="form-titulo">Catalogo de Productos</h2>
 
 <div class="grid-productos">
 {% for producto in productos %}
@@ -29,16 +29,16 @@
                     <form action="{% url 'agregar_carrito' %}" method="POST">
                         {% csrf_token %}
                         <input type="hidden" name="producto_id" value="{{ producto.id }}">
-                        <button type="submit" class="btn-carrito">🛒 Agregar al carrito</button>
+                        <button type="submit" class="btn-carrito">Agregar al carrito</button>
                     </form>
                     {% else %}
                     <p style="color:gray; text-align:center;">No disponible</p>
                     {% endif %}
                 {% else %}
-                    <a href="{% url 'login' %}" class="btn-carrito">🔐 Inicia sesión para comprar</a>
+                    <a href="{% url 'login' %}" class="btn-carrito">Inicia sesion para comprar</a>
                 {% endif %}
             {% else %}
-                <p style="color:var(--peligro); font-weight:bold; text-align:center; padding:0.5rem;">❌ Agotado</p>
+                <p style="color:var(--peligro); font-weight:bold; text-align:center; padding:0.5rem;">Agotado</p>
             {% endif %}
         </div>
     </div>

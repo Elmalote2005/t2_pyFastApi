@@ -1,11 +1,11 @@
 ﻿{% extends "base.html" %}
 
 {% block contenido %}
-<h2 class="form-titulo">⚙️ Panel de Administración</h2>
+<h2 class="form-titulo">Panel de Administracion</h2>
 
 <div class="navegacion-panel">
-    <a href="{% url 'panel_admin' %}" class="activo">📦 Productos</a>
-    <a href="{% url 'ver_pedidos' %}" class="inactivo">📋 Ver Todos los Pedidos</a>
+    <a href="{% url 'panel_admin' %}" class="activo">Productos</a>
+    <a href="{% url 'ver_pedidos' %}" class="inactivo">Ver Todos los Pedidos</a>
 </div>
 
 {% if mensaje %}
@@ -14,7 +14,7 @@
 
 <div style="max-width:650px;margin:0 auto 3rem;">
     <div style="background:white;padding:2rem;border-radius:12px;box-shadow:var(--sombra);">
-        <h3 style="color:var(--exito);margin-bottom:1.5rem;text-align:center;">➕ Agregar Nuevo Producto</h3>
+        <h3 style="color:var(--exito);margin-bottom:1.5rem;text-align:center;">Agregar Nuevo Producto</h3>
         <form action="{% url 'crear_producto' %}" method="POST">
             {% csrf_token %}
             <div class="grupo-form">
@@ -22,7 +22,7 @@
                 <input type="text" name="nombre" required>
             </div>
             <div class="grupo-form">
-                <label>Categoría:</label>
+                <label>Categoria:</label>
                 <input type="text" name="categoria" required>
             </div>
             <div class="grupo-form">
@@ -40,16 +40,16 @@
                 </div>
             </div>
             <div class="grupo-form">
-                <label>Descripción:</label>
+                <label>Descripcion:</label>
                 <textarea name="descripcion" rows="3"></textarea>
             </div>
-            <button type="submit" class="btn-enviar">✅ Crear Producto</button>
+            <button type="submit" class="btn-enviar">Crear Producto</button>
         </form>
     </div>
 </div>
 
 <div>
-    <h3 style="color:var(--secundario);margin-bottom:1.5rem;text-align:center;">📦 Productos en Catálogo</h3>
+    <h3 style="color:var(--secundario);margin-bottom:1.5rem;text-align:center;">Productos en Catalogo</h3>
     <div class="grid-productos">
         {% for p in productos %}
         <article class="tarjeta-producto">
@@ -63,12 +63,12 @@
                 <p class="precio">${{ p.precio|floatformat:0 }}</p>
                 <p style="color:var(--texto-claro);font-size:0.85rem;">Stock: {{ p.cantidad }}</p>
                 {% if p.id %}
-                <a href="{% url 'eliminar_producto' p.id %}" class="btn-eliminar" onclick="return confirm('¿Eliminar este producto?')">🗑️ Eliminar</a>
+                <a href="{% url 'eliminar_producto' p.id %}" class="btn-eliminar" onclick="return confirm('Eliminar este producto?')">Eliminar</a>
                 {% endif %}
             </div>
         </article>
         {% empty %}
-        <p style="grid-column:1/-1;text-align:center;color:var(--texto-claro);padding:2rem;">No hay productos aún. Agrega el primero arriba.</p>
+        <p style="grid-column:1/-1;text-align:center;color:var(--texto-claro);padding:2rem;">No hay productos aun. Agrega el primero arriba.</p>
         {% endfor %}
     </div>
 </div>

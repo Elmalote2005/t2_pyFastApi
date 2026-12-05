@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block titulo %}Pedidos - TechGear{% endblock %}
+
+{% block contenido %}
+<h2 class="form-titulo">Todos los Pedidos</h2>
+
+<div class="navegacion-panel">
+    <a href="{% url 'panel_admin' %}" class="inactivo">Productos</a>
+    <a href="{% url 'ver_pedidos' %}" class="activo">Ver Todos los Pedidos</a>
+</div>
+
+{% if pedidos %}
+<table class="tabla-pedidos">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Usuario</th>
+            <th>Fecha</th>
+            <th>Total</th>
+            <th>Estado</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for pedido in pedidos %}
+        <tr>
+            <td>#{{ pedido.id }}</td>
+            <td>{{ pedido.nombre_usuario|default:"Desconocido" }}</td>
+            <td>{{ pedido.fecha|default:"—" }}</td>
+            <td>${{ pedido.total|default:0|floatformat:0 }}</td>
+            <td>{{ pedido.estado|default:"Pendiente" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p style="text-align:center; color:var(--texto-claro); padding:3rem;">No hay pedidos registrados todavía.</p>
+{% endif %}
+{% endblock %}

@@ -1,7 +1,7 @@
 ﻿{% extends "base.html" %}
 
 {% block contenido %}
-<h2 class="form-titulo">🛒 Mi Carrito</h2>
+<h2 class="form-titulo">Mi Carrito</h2>
 
 {% if carrito and carrito.items %}
 <div style="max-width:700px;margin:0 auto;">
@@ -10,7 +10,7 @@
         {% if item.imagen_url %}
         <img src="{{ item.imagen_url }}" alt="{{ item.nombre_producto }}">
         {% else %}
-        <div class="sin-imagen">Sin img</div>
+        <div class="sin-imagen">Sin imagen</div>
         {% endif %}
         <div class="info-item">
             <h4 style="margin-bottom:0.3rem;">{{ item.nombre_producto }}</h4>
@@ -18,7 +18,7 @@
             <p style="color:var(--texto-claro);font-size:0.9rem;">Cantidad: {{ item.cantidad }}</p>
         </div>
         {% if item.producto_id %}
-        <a href="{% url 'eliminar_del_carrito' item.producto_id %}" class="btn-eliminar" onclick="return confirm('¿Quitar del carrito?')">Quitar</a>
+        <a href="{% url 'eliminar_del_carrito' item.producto_id %}" class="btn-eliminar" onclick="return confirm('Quitar del carrito?')">Quitar</a>
         {% endif %}
     </div>
     {% endfor %}
@@ -28,11 +28,11 @@
         <form action="{% url 'crear_pedido' %}" method="POST" style="margin-top:1rem;">
             {% csrf_token %}
             <input type="hidden" name="correo_usuario" value="{{ request.session.correo }}">
-            <button type="submit" class="btn-enviar">✅ Finalizar Compra</button>
+            <button type="submit" class="btn-enviar">Finalizar Compra</button>
         </form>
     </div>
 </div>
 {% else %}
-<p class="form-titulo" style="color:var(--texto-claro);padding:3rem;">Tu carrito está vacío.<br><a href="{% url 'catalogo' %}" style="color:var(--secundario);text-decoration:none;font-weight:600;">Ver catálogo →</a></p>
+<p class="form-titulo" style="color:var(--texto-claro);padding:3rem;">Tu carrito esta vacio.<br><a href="{% url 'catalogo' %}" style="color:var(--secundario);text-decoration:none;font-weight:600;">Ver catalogo</a></p>
 {% endif %}
 {% endblock %}

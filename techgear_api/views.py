@@ -4,8 +4,8 @@ from typing import Optional
 import hashlib
 import jwt
 from bson import ObjectId
-from .database import get_database
-from .models import Producto, ProductoUpdate, Pedido, PedidoUpdate, Usuario, LoginData, RegistroData
+from database import get_database
+from models import Producto, ProductoUpdate, Pedido, PedidoUpdate, Usuario, LoginData, RegistroData
 
 SECRET_KEY = "clave_secreta_techgear_2026"
 ALGORITHM = "HS256"

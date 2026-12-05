@@ -1,4 +1,6 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
+
+{% block titulo %}Registro - TechGear{% endblock %}
 
 {% block contenido %}
 <div class="form-contenedor">
@@ -8,25 +10,34 @@
     <div class="mensaje-error">{{ error }}</div>
     {% endif %}
     
-    <form action="{% url 'registro' %}" method="POST">
+    {% if mensaje %}
+    <div class="mensaje-exito">{{ mensaje }}</div>
+    {% endif %}
+    
+    <form method="POST">
         {% csrf_token %}
+        
         <div class="grupo-form">
-            <label for="nombre">Nombre completo:</label>
+            <label for="nombre">Nombre completo</label>
             <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required>
         </div>
+        
         <div class="grupo-form">
-            <label for="correo">Correo electrónico:</label>
-            <input type="email" id="correo" name="correo" placeholder="tu@correo.com" required>
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" name="correo" placeholder="correo@ejemplo.com" required>
         </div>
+        
         <div class="grupo-form">
-            <label for="password">Contraseña:</label>
-            <input type="password" id="password" name="password" placeholder="Crea una contraseña segura" required>
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" name="password" placeholder="Mínimo 6 caracteres" required>
         </div>
-        <button type="submit" class="btn-enviar">Crear mi cuenta</button>
+        
+        <button type="submit" class="btn-enviar">Registrarse</button>
     </form>
     
-    <p style="text-align:center;margin-top:1.5rem;color:var(--texto-claro);">
-        ¿Ya tienes cuenta? <a href="{% url 'login' %}" style="color:var(--secundario);font-weight:600;text-decoration:none;">Inicia sesión aquí</a>
+    <p style="text-align: center; margin-top: 1.5rem;">
+        ¿Ya tienes cuenta? 
+        <a href="{% url 'login' %}" style="color: var(--secundario); font-weight: 600;">Inicia sesión aquí</a>
     </p>
 </div>
 {% endblock %}

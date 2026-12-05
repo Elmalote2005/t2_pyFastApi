@@ -1,10 +1,12 @@
 ﻿{
-  "buildCommand": "uv pip install -r requirements.txt && python manage.py migrate --noinput && python manage.py collectstatic --noinput",
-  "installCommand": "uv pip install -r requirements.txt",
+  "version": 2,
+  "buildCommand": "pip install -r requirements.txt && python manage.py collectstatic --noinput",
+  "devCommand": "python manage.py runserver 0.0.0.0:8000",
+  "installCommand": "pip install -r requirements.txt",
   "framework": null,
   "outputDirectory": ".",
   "routes": [
     { "src": "/static/(.*)", "dest": "/static/$1" },
-    { "src": "/(.*)", "dest": "techgear_web.wsgi.application" }
+    { "src": "/(.*)", "dest": "techgear_web/wsgi.py" }
   ]
 }

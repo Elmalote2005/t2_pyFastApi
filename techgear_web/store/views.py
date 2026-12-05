@@ -1,8 +1,9 @@
 ﻿import requests
+import os
 from django.shortcuts import render, redirect
 from django.contrib import messages
 
-API_URL = "https://t2-pyfastapi-kmt2.onrender.com"
+API_URL = os.getenv("API_URL", "https://t2-pyfastapi-kmt2.onrender.com")
 
 
 def inicio(request):
@@ -36,7 +37,12 @@ def login(request):
             resp = requests.post(f"{API_URL}/login", json=datos, timeout=30)
             
             if resp.status_code == 200:
-                usuario = resp.json()
+                try:
+                    usuario = resp.json()
+                except ValueError:
+                    return render(request, "login.html", {
+                        "error": "Respuesta inválida del servidor."
+                    })
                 request.session["nombre"] = usuario.get("nombre", "")
                 request.session["correo"] = usuario.get("correo", "")
                 request.session["es_admin"] = usuario.get("es_admin", False)
@@ -94,6 +100,12 @@ def registro(request):
     return render(request, "registro.html")
 
 
+def cerrar_sesion(request):
+    request.session.flush()
+    messages.success(request, "Sesion cerrada correctamente")
+    return redirect("inicio")
+
+
 def panel_admin(request):
     if not request.session.get("es_admin", False):
         return redirect("inicio")
@@ -104,7 +116,7 @@ def panel_admin(request):
         if token:
             headers["Authorization"] = f"Bearer {token}"
         
-        resp = requests.get(f"{API_URL}/productos", headers=headers, timeout=30)
+        resp = requests.get(f"{API_URL}/productos", headers=headers, timeout=20)
         if resp.status_code == 200:
             productos = resp.json()
         else:
@@ -166,12 +178,18 @@ def editar_producto(request, producto_id):
         categoria = request.POST.get("categoria", "")
         imagen_url = request.POST.get("imagen_url", "")
         
-        if nombre: datos["nombre"] = nombre
-        if descripcion: datos["descripcion"] = descripcion
-        if precio: datos["precio"] = float(precio)
-        if cantidad: datos["cantidad"] = int(cantidad)
-        if categoria: datos["categoria"] = categoria
-        if imagen_url: datos["imagen_url"] = imagen_url
+        if nombre:
+            datos["nombre"] = nombre
+        if descripcion:
+            datos["descripcion"] = descripcion
+        if precio:
+            datos["precio"] = float(precio)
+        if cantidad:
+            datos["cantidad"] = int(cantidad)
+        if categoria:
+            datos["categoria"] = categoria
+        if imagen_url:
+            datos["imagen_url"] = imagen_url
         
         token = request.session.get("token", "")
         headers = {"Authorization": f"Bearer {token}"}
@@ -216,24 +234,6 @@ def eliminar_producto(request, producto_id):
         messages.error(request, "Error de conexion")
     
     return redirect("panel_admin")
-
-
-def ver_pedidos(request):
-    correo = request.session.get("correo", "")
-    if not correo:
-        return redirect("login")
-    
-    try:
-        resp = requests.get(f"{API_URL}/pedidos/{correo}", timeout=30)
-        if resp.status_code == 200:
-            pedidos = resp.json()
-        else:
-            pedidos = []
-    except Exception as e:
-        print("Error ver pedidos:", e)
-        pedidos = []
-    
-    return render(request, "pedidos_usuario.html", {"pedidos": pedidos})
 
 
 def ver_carrito(request):
@@ -333,7 +333,24 @@ def crear_pedido(request):
     return redirect("ver_carrito")
 
 
-def cerrar_sesion(request):
-    request.session.flush()
-    messages.success(request, "Sesion cerrada correctamente")
-    return redirect("inicio")
+def ver_pedidos(request):
+    if not request.session.get("es_admin", False):
+        messages.warning(request, "No tienes permiso para ver esta pagina")
+        return redirect("inicio")
+    
+    token = request.session.get("token", "")
+    headers = {"Authorization": f"Bearer {token}"} if token else {}
+    
+    try:
+        resp = requests.get(f"{API_URL}/pedidos", headers=headers, timeout=30)
+        if resp.status_code == 200:
+            pedidos = resp.json()
+        else:
+            pedidos = []
+            messages.warning(request, "No se pudieron cargar los pedidos")
+    except Exception as e:
+        print("Error al cargar pedidos:", e)
+        pedidos = []
+        messages.error(request, "Error de conexion al cargar pedidos")
+    
+    return render(request, "ver_pedidos.html", {"pedidos": pedidos})

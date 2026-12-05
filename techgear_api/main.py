@@ -4,9 +4,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pymongo.errors import PyMongoError
 
-from .database import get_database
-from .exceptions import DatabaseError
-from .views import router as api_router
+from database import get_database
+from exceptions import DatabaseError
+from views import router as api_router
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -21,9 +21,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Rutas sin prefijo - compatibilidad total con los despliegues existentes
+# Conectar todos los endpoints desde views.py
 app.include_router(api_router)
 
+# Endpoint de verificación de salud
 @app.get("/health")
 def health_check():
     try:

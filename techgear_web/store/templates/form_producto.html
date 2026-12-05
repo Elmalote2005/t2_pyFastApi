@@ -9,18 +9,18 @@
         
         <div class="grupo-form">
             <label for="nombre">Nombre</label>
-            <input type="text" id="nombre" name="nombre" 
+            <input type="text" id="nombre" name="nombre"
                    value="{% if producto %}{{ producto.nombre }}{% endif %}" required>
         </div>
         
         <div class="grupo-form">
-            <label for="descripcion">Descripción</label>
+            <label for="descripcion">Descripcion</label>
             <textarea id="descripcion" name="descripcion" rows="3" required>{% if producto %}{{ producto.descripcion }}{% endif %}</textarea>
         </div>
         
         <div class="grupo-form">
             <label for="precio">Precio</label>
-            <input type="number" step="0.01" id="precio" name="precio" 
+            <input type="number" step="0.01" id="precio" name="precio"
                    value="{% if producto %}{{ producto.precio }}{% endif %}" required>
         </div>
         
@@ -31,20 +31,20 @@
         </div>
         
         <div class="grupo-form">
-            <label for="categoria">Categoría</label>
-            <input type="text" id="categoria" name="categoria" 
+            <label for="categoria">Categoria</label>
+            <input type="text" id="categoria" name="categoria"
                    value="{% if producto %}{{ producto.categoria }}{% endif %}" required>
         </div>
         
         <div class="grupo-form">
             <label for="imagen_url">URL de la imagen</label>
-            <input type="url" id="imagen_url" name="imagen_url" 
+            <input type="url" id="imagen_url" name="imagen_url"
                    value="{% if producto %}{{ producto.imagen_url }}{% endif %}" placeholder="https://ejemplo.com/imagen.jpg">
         </div>
         
-        <div class="d-flex gap-2 mt-4">
-            <button type="submit" class="btn-enviar flex-grow-1">✅ Guardar</button>
-            <a href="{% url 'panel_admin' %}" class="btn btn-secondary flex-grow-1" style="text-align:center; text-decoration:none;">Cancelar</a>
+        <div style="display:flex; gap:1rem; margin-top:1.5rem;">
+            <button type="submit" class="btn-enviar" style="flex:1;">Guardar</button>
+            <a href="{% url 'panel_admin' %}" class="btn btn-secundario" style="flex:1; text-align:center; text-decoration:none;">Cancelar</a>
         </div>
     </form>
 </div>
