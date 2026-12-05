@@ -5,7 +5,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.getenv("SECRET_KEY", "clave_secreta_techgear_2026")
 
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = [
     ".vercel.app",
@@ -13,8 +13,8 @@ ALLOWED_HOSTS = [
     "127.0.0.1"
 ]
 
-# URL de la API — en local usa variable de entorno, en producción usa Render
-API_URL = os.getenv("API_URL", "https://t2-pyfastapi-kmt2.onrender.com")
+# URL de la API — en producción usa Render
+API_URL = os.getenv("API_URL", "https://t2-pyfastapi-8gh3.onrender.com")
 
 # Dominios seguros para formularios (CSRF)
 CSRF_TRUSTED_ORIGINS = [
@@ -92,3 +92,4 @@ STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 MESSAGE_STORAGE = "django.contrib.messages.storage.session.SessionStorage"
+
