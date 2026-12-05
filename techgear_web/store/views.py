@@ -353,4 +353,4 @@ def ver_pedidos(request):
         pedidos = []
         messages.error(request, "Error de conexion al cargar pedidos")
     
-    return render(request, "ver_pedidos.html", {"pedidos": pedidos})
+    return render(request, "pedidos_admin.html", {"pedidos": pedidos})
