@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "techgear_web/wsgi.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "buildCommand": "cd techgear_web && pip install -r requirements.txt --break-system-packages && python manage.py collectstatic --noinput",
+  "routes": [
+    { "src": "/static/(.*)", "dest": "/techgear_web/static/$1" },
+    { "src": "/(.*)", "dest": "techgear_web.wsgi.application" }
+  ]
+}
