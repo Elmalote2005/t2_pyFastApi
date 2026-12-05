@@ -2,14 +2,12 @@
   "version": 2,
   "builds": [
     {
-      "src": "vercel_wsgi.py",
+      "src": "techgear_web/wsgi.py",
       "use": "@vercel/python"
     }
   ],
-  "buildCommand": "pip install -r requirements.txt --break-system-packages && python manage.py collectstatic --noinput",
-  "installCommand": "pip install -r requirements.txt --break-system-packages",
   "routes": [
-    { "src": "/static/(.*)", "dest": "/static/$1" },
-    { "src": "/(.*)", "dest": "vercel_wsgi.application" }
+    { "src": "/static/(.*)", "dest": "/techgear_web/static/$1" },
+    { "src": "/(.*)", "dest": "techgear_web/wsgi.application" }
   ]
 }
