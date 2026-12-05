@@ -2,12 +2,13 @@
   "version": 2,
   "builds": [
     {
-      "src": "wsgi.py",
+      "src": "techgear_web/wsgi.py",
       "use": "@vercel/python"
     }
   ],
   "routes": [
-    { "src": "/static/(.*)", "dest": "/static/$1" },
-    { "src": "/(.*)", "dest": "wsgi.application" }
+    { "src": "/static/(.*)", "dest": "/techgear_web/static/$1" },
+    { "src": "/(.*)", "dest": "techgear_web/wsgi.application" }
   ]
 }
+
