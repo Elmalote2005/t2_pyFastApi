@@ -3,7 +3,7 @@
   "builds": [
     {
       "src": "techgear_web_django/wsgi.py",
-      "use": "@vercel/python:4",
+      "use": "@vercel/python",
       "config": {
         "maxLambdaSize": "15mb",
         "runtime": "python3.12"
@@ -16,5 +16,5 @@
       "dest": "techgear_web_django/wsgi.py"
     }
   ],
-  "buildCommand": "uv pip install -r requirements.txt && python manage.py migrate --noinput && python manage.py collectstatic --noinput"
+  "installCommand": "uv pip install -r requirements.txt"
 }
