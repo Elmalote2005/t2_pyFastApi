@@ -16,5 +16,5 @@
       "dest": "techgear_web_django/wsgi.py"
     }
   ],
-  "buildCommand": "pip install -r requirements.txt && python manage.py migrate --noinput && python manage.py collectstatic --noinput"
+  "buildCommand": "uv pip install -r requirements.txt && python manage.py migrate --noinput && python manage.py collectstatic --noinput"
 }
