@@ -6,8 +6,6 @@
       "use": "@vercel/python"
     }
   ],
-  "buildCommand": "uv pip install -r requirements.txt && python manage.py collectstatic --noinput",
-  "installCommand": "uv pip install -r requirements.txt",
   "routes": [
     { "src": "/static/(.*)", "dest": "/static/$1" },
     { "src": "/(.*)", "dest": "wsgi.application" }
